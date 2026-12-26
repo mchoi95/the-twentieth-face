@@ -1,0 +1,2 @@
+// The story bible gives away everything, so it is stored scrambled. node tools/spoilers.mjs open | close
+import fs from 'fs'; import z from 'zlib'; const a = 'docs/SPOILERS-design.md', b = 'docs/story-bible.b64'; if (process.argv[2] === 'open') fs.writeFileSync(a, z.gunzipSync(Buffer.from(fs.readFileSync(b, 'utf8'), 'base64'))); else fs.writeFileSync(b, z.gzipSync(fs.readFileSync(a)).toString('base64').replace(/(.{100})/g, '$1\n'));

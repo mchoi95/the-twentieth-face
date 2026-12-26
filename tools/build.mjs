@@ -1,0 +1,6 @@
+import { build } from 'esbuild'; import fs from 'fs';
+const dev = process.argv.includes('--dev'); fs.rmSync('dist', { recursive: true, force: true }); fs.mkdirSync('dist', { recursive: true }); fs.cpSync('public', 'dist', { recursive: true });
+const ad = 'dist/assets/audio', ix = {}; for (const f of fs.readdirSync(ad)) if (f.endsWith('.json') && f !== 'index.json') { ix[f.slice(0, -5)] = JSON.parse(fs.readFileSync(`${ad}/${f}`)); fs.rmSync(`${ad}/${f}`); } fs.writeFileSync(`${ad}/index.json`, JSON.stringify(ix)); for (const f of fs.readdirSync('dist/assets/voice')) if (f.endsWith('.len')) fs.rmSync(`dist/assets/voice/${f}`);
+const pts = { game: 'src/main.js', ...(dev ? { look: 'src/look.js' } : {}) }; for (const k in pts) if (!fs.existsSync(pts[k])) delete pts[k];
+await build({ entryPoints: pts, bundle: true, format: 'esm', target: ['safari16', 'chrome110'], outdir: 'dist', minify: !dev, sourcemap: false, loader: { '.woff2': 'file', '.css': 'css' }, assetNames: 'assets/fonts/[name]-[hash]', logLevel: 'warning' });
+if (dev) fs.writeFileSync('dist/look.html', '<!doctype html><meta name=viewport content="width=device-width"><link rel=stylesheet href=look.css><style>body{margin:0;background:#000;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style><canvas></canvas><script type=module src=look.js></script>');

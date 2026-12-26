@@ -1,0 +1,40 @@
+// The bottom of the bridge.
+import { T, U, inkMat, skyMesh } from '../engine/ink.js';
+import { prop, many, figure } from '../engine/load.js';
+import { fire, motes, eyes } from '../engine/fx.js';
+import { Puppet } from '../engine/pose.js';
+const V = (x, y, z) => new T.Vector3(x, y, z);
+const rnd = (s) => { let r = s; return () => (r = (r * 16807) % 2147483647) / 2147483647; };
+export async function ravine(stage) {
+  const S = stage.scene, W = { t: 0, tick: [] }; const R = rnd(77);
+  const stone = inkMat({ masonry: 1, alb: .95 }), rock = inkMat({ alb: .8 }), earth = inkMat({ alb: .62 }), wood = inkMat({ alb: .95, sway: 0 }), cloth = inkMat({ alb: .9, side: T.DoubleSide, sway: 1 });
+  const add = (o, x = 0, y = 0, z = 0, ry = 0, s = 1, rx = 0, rz = 0) => { o.position.set(x, y, z); o.rotation.set(rx, ry, rz, 'YXZ'); o.scale.setScalar(s); S.add(o); return o; };
+  const boulders = [0, 1, 2, 3, 4].map(() => []); for (let i = 0; i < 74; i++) { const a = R() * 6.28, r = 4.2 + R() * R() * 26, x = Math.cos(a) * r, z = Math.sin(a) * r - 3; if (Math.hypot(x - 1.5, z - 5) < 4.5 || (Math.abs(x) < 3 && z > 0)) continue; const s = .25 + R() * R() * 1.7; boulders[i % 5].push([x, -.12 * s, z, R() * 6, R() * .6, R() * .6, s]); }
+  const blocks = [[], []]; for (const [x, z, s, y] of [[-3.4, -5.2, 1.3], [-1.9, -6.6, 1.1], [4.9, -4.4, 1.5], [3.6, -7.6, 1.8], [-5.2, -2.8, .9], [6.6, -1.2, 1.1], [-6.4, 2.2, 1.3], [1.2, -9.2, 1.6], [-3.0, -7.4, 1.4, 1.1]]) blocks[R() > .5 ? 1 : 0].push([x, y || .15, z, R() * 6, R() * .5 - .25, R() * .8 - .4, s]);
+  const ins = (list) => list.map((l) => l);
+  const jobs = await Promise.all([mesh2('ground', earth), prop('pier', stone), prop('span', stone), prop('pier', stone), prop('span', stone), prop('cart', wood), prop('wheel', wood), prop('logs', wood), many('banner', [[-4.6, -.1, -3.6, .5, .12, .1], [7.4, -.2, -6.4, -.4, -.1, -.22, 1.1], [-8.2, -.2, -9, .9, .1, .2, 1.2]], cloth), many('spear', [[3.9, -.4, -2.6, 0, .25, .3], [-2.9, -.5, -4.2, 1, -.2, .35], [5.6, -.3, -5.6, 2, .1, -.4], [-6.6, -.4, -5.4, 1, .3, .1], [2.2, -.5, -5.4, 0, -.1, .15]], wood), many('shield', [[2.9, .12, -1.3, 1, .5, .3], [-2.4, .1, .4, 0, -.4, .2], [-3.6, .3, -4.6, 2, 1.1, .4, 1.2]], wood),
+    ...boulders.map((b, i) => many('rock' + i, ins(b), rock)), ...blocks.map((b, i) => many('block' + i, b, stone)), many('boot', [[1.7, .02, -1.1, .6], [2.0, .03, -1.35, 2.2, 1.4], [1.5, .02, -1.5, -1], [2.3, .06, -.9, 4, 0, 1.5], [1.95, .02, -1.0, 1], [2.25, .02, -1.55, 3]], inkMat({ alb: .9 }))]);
+  async function mesh2(n, m) { const o = await prop(n, m); o.frustumCulled = false; return o; }
+  const [ground, p1, s1, p2, s2, cart, wheel, logs, ...rest] = jobs; add(ground); add(p1, -4.5, -2, -17, .06); add(s1, -4.5, -2, -17, .06); add(p2, 30, -6, -44, Math.PI + .12); add(s2, 30, -6, -44, Math.PI + .12); add(cart, 5.2, .1, -1.0, -.7); add(wheel, -4.1, .5, -1.6, .4, 1, 1.25); add(logs, 0, 0, 0); rest.forEach((r) => S.add(r)); S.add(skyMesh());
+  const trees = await many('tree0', [[-8.6, -.3, -11.5, .5, 0, .05, 1.05], [7.6, -.2, -10.4, 2.2, .03, -.05, .95], [12, 0, -17, 1, 0, 0, 1.2], [-15, 0, -20, 4, 0, .1, 1.3]], inkMat({ alb: .7 })), trees2 = await many('tree1', [[2.6, -.3, -13.4, 1.4, 0, .04, 1], [-12, 0, -8, 3, 0, 0, 1.1], [16, .3, -11, 0, 0, 0, 1.1]], inkMat({ alb: .7 })); S.add(trees, trees2);
+  // fire
+  const F = W.fire = fire(1); add(F, 0, .06, 0); const sparks = W.sparks = motes(90, { rise: 1, at: [0, .4, 0], box: [.5, 4.5, .5], col: [6, 2.2, .5], size: .016 }); S.add(sparks); const ash = W.ash = motes(620, { at: [0, -.5, -4], box: [26, 15, 26], col: [.9, .95, 1], size: .021 }); S.add(ash);
+  // cast
+  const hero = W.hero = await figure('hero', inkMat({ alb: 1 })); S.add(hero); hero.scale.setScalar(1); const ph = W.ph = new Puppet(hero); ph.life = (t) => { const b = Math.sin(t * 1.7), w = Math.sin(t * .9); return { chest: [b * 1.2, 0, 0], spine: [b * .5, 0, 0], head: [-b * .8, w * 2, 0], cl1: [2 + w * 1.5, 0, 0], cl2: [w * 3 + 2, 0, Math.sin(t * .7) * 2], cl3: [Math.sin(t * 1.1 + 1) * 5 + 3, 0, Math.sin(t * .8 + 2) * 3], armL: [b, 0, 0], armR: [b, 0, 0] }; };
+  const pike = W.pike = await prop('pike', inkMat({ alb: 1.1 })); hero.B.handR.add(pike); pike.position.set(0, -.04, .02); pike.visible = false;
+  const sk = W.sk = await figure('skerrick', inkMat({ alb: 1 })); S.add(sk); const ps = W.ps = new Puppet(sk); W.ear = { l: 0, r: 0, up: 0 }; ps.life = (t) => { const e = W.ear, tw = Math.max(0, Math.sin(t * 2.3) * Math.sin(t * .77) - .6) * 60; return { chest: [Math.sin(t * 2.6) * 2, 0, 0], head: [Math.sin(t * 1.3) * 3, Math.sin(t * .8) * 6, Math.sin(t * .6) * 4], earL1: [0, 0, e.up + tw + Math.sin(t * 1.9) * 3], earL2: [0, 0, e.up * .7 + Math.sin(t * 2.4) * 5], earR1: [0, 0, -e.up + Math.sin(t * 1.7) * 3], earR2: [0, 0, -e.up * .7 + Math.sin(t * 2.2) * 5], bag: [Math.sin(t * 2.6) * 3, 0, 0] }; };
+  const se = W.se = eyes(.086, .0215, [7, 4.6, 1.2]); se.position.set(0, .078, .1); sk.B.head.add(se); const bmat = inkMat({ alb: 1 }); W.skBoots = []; for (const n of ['footL', 'footR']) { const b = await prop('boot', bmat); b.scale.setScalar(.92); b.position.set(0, -.08, -.02); sk.B[n].add(b); W.skBoots.push(b); }
+  const gg = W.gg = await figure('gallowgast', inkMat({ alb: .95, side: T.DoubleSide })); S.add(gg); const pg = W.pg = new Puppet(gg); pg.life = (t) => { const b = Math.sin(t * .9); return { chest: [b * 2, Math.sin(t * .5) * 2, 0], neck: [Math.sin(t * .7) * 3, Math.sin(t * .43) * 6, 0], head: [Math.sin(t * .8 + 1) * 3, Math.sin(t * .37) * 5, Math.sin(t * .5) * 5], armL: [b * 2, 0, 0], armR: [-b * 2, 0, 0], foreL: [Math.sin(t * .8) * 3, 0, 0], foreR: [Math.sin(t * .7) * 3, 0, 0], rag1: [Math.sin(t * 1.1) * 3, 0, 0], rag2: [Math.sin(t * 1.3) * 7, 0, Math.sin(t) * 5] }; };
+  const ge = W.ge = eyes(.2, .052, [2.2, 4.6, 5.2]); ge.position.set(0, .06, .2); gg.B.head.add(ge);
+  // the boots it has collected, swinging from the antlers
+  const hb = await prop('boot', inkMat({ alb: 1 })); W.hung = []; const spots = []; for (const s of [1, -1]) for (const [x, y, z] of [[.55, .82, -.15], [.82, .95, -.4], [.95, .8, .1], [.4, .62, -.05], [1.1, 1.1, -.2], [.7, .7, .25], [1.02, .62, -.45], [.3, .5, -.1]]) spots.push([x * s, y, z]); spots.forEach(([x, y, z], i) => { const g = new T.Group(); g.position.set(x, y, z); const L = .3 + (i * .37 % 1) * .55; const l = new T.Mesh(new T.CylinderGeometry(.007, .007, L, 4), hb.material); if (!l.geometry.attributes.ink) l.geometry.setAttribute('ink', new T.BufferAttribute(new Float32Array(l.geometry.attributes.position.count * 4).map((_, k) => [.8, 1, 0, 0][k % 4]), 4)); l.position.y = -L / 2; const b = hb.clone(); b.position.set(0, -L - .33, 0); b.rotation.y = i * 1.7; g.add(l, b); g.userData = { i, L }; gg.B.head.add(g); W.hung.push(g); });
+  W.tick.push((dt, t) => { const H = W.hung; for (const g of H) { const { i, L } = g.userData, w = 2.6 / Math.sqrt(L + .3); const k = W.swing ?? 1; g.rotation.set(Math.sin(t * w + i) * .16 * k, 0, Math.cos(t * w * .93 + i * 2) * .14 * k); } });
+  const as = W.as = await figure('assessor', inkMat({ alb: 1.5, tint: [1, 1, 1] })); S.add(as); as.visible = false;
+  // what you see lying down: your own legs and boots
+  const legs = W.legs = await prop('legs', inkMat({ alb: 1 })); S.add(legs); const by = W.bootYours = await prop('boot', bmat); S.add(by);
+  // light
+  const L = stage.lights; L[0].p.set(0, .85, 0); L[0].c.set(1, .47, .16); L[0].i = 9; L[0].flick = .34; stage.shAt.set(0, .8, -6);
+  W.reset = () => { hero.position.set(-.2, 0, 2.6); hero.rotation.y = Math.PI; hero.visible = false; sk.position.set(.05, .0, 1.5); sk.rotation.y = 0; gg.position.set(2.9, 0, -11.5); gg.rotation.y = -.2; gg.visible = true; };
+  W.reset(); W.update = (dt, t) => { W.t = t; for (const p of [ph, ps, pg]) p.tick(dt, t); se.tick(dt, t); ge.tick(dt, t); for (const f of W.tick) f(dt, t); L[0].p.set(Math.sin(t * 9) * .03, .85 + Math.sin(t * 13) * .03, Math.cos(t * 11) * .03); const px = stage.main.height / (2 * Math.tan(stage.cam.fov / 114.6)); sparks.material.uniforms.px.value = ash.material.uniforms.px.value = px; };
+  return W;
+}

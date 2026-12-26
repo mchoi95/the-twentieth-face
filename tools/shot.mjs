@@ -1,0 +1,7 @@
+// node tools/shot.mjs outdir WxH shots.json  : stills from the test bench
+import { createRequire } from 'module'; const require = createRequire('/usr/lib/node_modules/'); let pw; try { pw = require('playwright'); } catch { pw = createRequire(process.execPath)('playwright'); } import fs from 'fs';
+const [, , out, wh, js] = process.argv; const [w, h] = wh.split('x').map(Number); fs.mkdirSync(out, { recursive: true });
+const b = await pw.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: +(process.env.DSF || 1.5) }); const logs = []; p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) logs.push(m.text().slice(0, 1500)); }); p.on('pageerror', (e) => logs.push('ERR ' + e.message));
+await p.goto('http://localhost:8130/look.html'); await p.waitForFunction(() => window.ready, null, { timeout: 45000 }).catch(() => logs.push('timeout')); const er = await p.evaluate(() => window.err); if (er) logs.push(er);
+for (const s of JSON.parse(fs.existsSync(js) ? fs.readFileSync(js, 'utf8') : js)) { const t = Date.now(); const i = await p.evaluate((s) => window.shot(s), s).catch((e) => e.message.slice(0, 300)); await p.screenshot({ path: `${out}/${s.name}.png` }); console.log(s.name, i, Date.now() - t, 'ms'); }
+if (logs.length) console.log([...new Set(logs)].slice(0, 6).join('\n---\n')); await b.close();

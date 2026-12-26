@@ -1,0 +1,3 @@
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const T = { html: 'text/html', js: 'text/javascript', css: 'text/css', woff2: 'font/woff2', m4a: 'audio/mp4', mp3: 'audio/mpeg', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml', mp4: 'video/mp4' };
+http.createServer((q, r) => { let f = path.join('dist', decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream', 'cache-control': 'no-store' }); r.end(d); }); }).listen(+(process.env.PORT || 8130));

@@ -1,0 +1,19 @@
+{
+  "name": "the-twentieth-face",
+  "version": "1.0.0",
+  "description": "A story for one player and one die.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --dev && node tools/serve.mjs",
+    "publish-game": "bash tools/publish.sh"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource-variable/alegreya": "^6.0.0",
+    "@fontsource-variable/grenze-gotisch": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.180.0"
+  },
+  "private": true,
+  "type": "module"
+}
