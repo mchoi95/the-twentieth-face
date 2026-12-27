@@ -12,7 +12,7 @@ Kept as the work went. No spoilers. Last updated for the whole adventure.
 | The fights are fair | Robots choosing at random: in the first fight the player was knocked out in 14 of 32 games, and in the big night fight in 4 of 24. A knock-out leads to a different scene, never to a game over. That says nothing about how it *feels*. |
 | Bad luck never spoils it | Two robot games were rigged so that almost every roll failed. Both reached a proper ending. That proves it cannot get stuck, not that it is fun. |
 | Every voice line is clear | A speech recogniser listened to every line. About three in four came back word for word, and most of the rest were very short or differed only in spelling. One deep voice was hard to follow, so I remixed it, and its unclear lines fell from 24 to 4 out of 82. This cannot tell me whether a voice is *good*. |
-| How much it downloads | The whole thing is about 85 MB, mostly voices. It arrives in pieces as you play, so one game uses less, but I have not measured how much less on a phone connection. |
+| How much it downloads | The whole thing is about 85 MB, mostly voices. It arrives in pieces as you play. On the live site, 2.3 MB came before the title appeared and about 7 MB in the first few minutes. I have not measured a whole game, or tried a slow phone connection. |
 | The names are original | A few web searches found nothing that clashed. That is not a trademark search. |
 
 ## Easy
