@@ -6,7 +6,7 @@ export const skill = (S, kind) => { const l = S.lvl || 1, fit = kind && kind ===
 // Try something. opts: [{id,t,tag,kind,need,two,free,say,great,good,bad,awful}] o: {scene,ideas,need,lead,act(c,r),odd,fire}
 export async function attempt(g, opts, o = {}) {
   const { S } = g, c = await g.choose(opts, { type: o.ideas || [], scene: o.scene, fire: o.fire }); S.did.push([o.scene, c.said || c.t]); const base = opts.find((q) => q.id === c.id && !q.hide) || {}, q = { ...base, ...(c.out || {}), kind: base.kind || c.kind }, res = { id: c.id, typed: !!c.typed, said: c.said || c.t, kind: q.kind };
-  if (c.id === 'fireball') return res; if (q.free || c.free) { await o.act?.(res, null); if (q.say) await g.say(...q.say); return res; }
+  if (c.id === 'fireball') return res; if (q.free || c.free) {  await o.act?.(res, null); if (q.say) await g.say(...q.say); return res; }
   if (c.typed && !o.quick) await g.say(g.pick('lead', LEAD)); const sk = skill(S, q.kind), add = q.add ?? sk.add + (o.plus || 0), why = q.why ?? (o.plus ? o.plusWhy : sk.why);
   const r = await g.roll({ what: c.said || c.t, need: q.need ?? o.need ?? 12, add, why, two: !!c.typed || q.two || o.two, bad2: o.bad2 }); Object.assign(res, { ok: r.ok, grade: r.grade, v: r.v, sum: r.sum }); await o.act?.(res, r); if (r.grade === 'great') S.like++;
   const out = q[r.grade] || q[r.ok ? 'good' : 'bad'] || o.odd?.[r.ok ? 'good' : 'bad'] || g.pick(r.ok ? 'oddgood' : 'oddbad', r.ok ? ODDGOOD : ODDBAD); await g.say(...out); if (r.grade === 'awful' && !S.spark) await g.spark(g.pick('sparkle', SPARKLE)); return res;

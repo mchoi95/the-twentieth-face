@@ -30,6 +30,19 @@ def ch2():
     y=np.zeros(10)
     for i,p in enumerate([74,81,86,90,93]): f=440*2**((p-69)/12); y=add(y,modes([f,f*2.01,f*3.02],[3,5,8],[.6,.25,.1],1.6)*np.minimum(1,T(1.6)*30),i*.055)
     y=add(y,env(bp(nz(1.2),1800,8000),.5,.6)*.22,0); out('spell',hall(y,1.8,.5),.5)
+def ch3():
+    t=T(2.6); f=74+22*np.sin(t*5.2)*np.exp(-t*.3); y=lp(np.sign(np.sin(2*np.pi*np.cumsum(f)/SR))*.4,420)*env(np.ones(len(t)),.4,1.2)
+    for i in range(7): y=add(y,env(bp(nz(.17),260,2100),.09,.07,1.6)*.8,.15+i*.21+R.uniform(-.02,.02),1)
+    y=add(y,env(bp(nz(1),120,900),.3,.6),1.6,.9); out('snuffle',hall(y,1.2,.3,2400),.75)
+    y=np.zeros(10)
+    for i in range(70): f=440*2**((R.choice([74,76,81,83,86,88,93,95,98])-69)/12); y=add(y,modes([f,f*2.76],[4,8],[.5,.14],1.1)*np.minimum(1,T(1.1)*60),4.2*(i/70)**1.5+R.uniform(0,.1),R.uniform(.12,.5))
+    out('stars',hall(y,3,.6,7000),.6)
+    t=T(1.3); y=env(lp(nz(1.3),900),.05,.06)*2+env(bp(nz(1.3),900,6000),.08,.05); fd=np.sin(2*np.pi*np.cumsum(np.where((t*7).astype(int)%2==0,587,659)*(1+.02*np.sin(t*40)))/SR); y=y+.35*bp(np.sign(fd),400,3000)*(t>.15); bk=lambda: env(bp(np.sign(np.sin(2*np.pi*np.cumsum(420*np.exp(-T(.12)*3))/SR)),300,2600),.005,.08); y=add(y,bk(),.2,.8); y=add(y,bk(),.48,.8); y=add(y,bk(),.95,.8); out('roar',y,.85)
+    y=modes([2450,5380,8200],[2.2,4,8],[1,.5,.2],2.2)*np.minimum(1,T(2.2)*900); y=y*(1+.4*np.sin(2*np.pi*11*T(2.2))); out('coin',hall(y,1,.2),.5)
+    t=T(6); g=np.clip(t/1.7,0,1)**2; y=lp(nz(6),260)*2.6*g+bp(nz(6),260,1500)*1.2*g+bp(nz(6),1500,8000)*.5*np.clip((t-.9)/1.0,0,1); y*=np.where(t>3.2,np.exp(-(t-3.2)*1.1),1); y=add(y,modes([24,35,52],[1.2,1.8,3],[1.3,1,.6],3.5),1.8,3)
+    for i in range(24): y=add(y,wood(R.uniform(.35,1.6),.5),1.9+R.uniform(0,1.8),R.uniform(.5,1.6))
+    out('flood',hall(y,3,.4,2400),.97)
+    y=add(iron(1.3,.2)*.5,wood(.7,.5),.02,1.2); out('latch',hall(y,.9,.25),.6)
 def level():
     s=Song(92,8,4); s.play('hp',[(i*.16,2,p,.55) for i,p in enumerate([50,57,62,66,69,74,78,81])],g=.7,rel=1.2,hum=0); s.play('hn',[(1.3,1,62,.6),(2.3,1,69,.7),(3.3,3,74,.75)],g=.9,rel=.8,att=.04); s.play('vn',[(3.3,3,[78,81],.5)],g=.5,att=.2,rel=1.2); s.play('vc',[(1.3,5,[50,57],.5)],g=.6,att=.3,rel=1.2); s.drum('EthnicLargeMallet_hit_mf',[(3.3,.8)],pitch=-4); y=s.mix(False,lufs=-18); n=int(5.6*SR); y=y[:n]; y[-SR:]*=np.linspace(1,0,SR)[:,None]; save('level',y)
 def seam(y,sec): # loop a noise bed without a join
