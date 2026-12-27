@@ -1,9 +1,10 @@
 // The court of the Evenhand: a stair, a long gallery of things caught just in time, and a white room.
 import { World, T, U, geo, inkMat, prop, eyes, kit, nz, rnd, face } from './world.js';
 import { friends } from './party.js';
+import { gallery, LONG } from './gallery.js';
 const GX = 200, HX = 400; // the gallery and the room stand far apart
 export const SHOTS = {
-  stair: { p: [-3.4, 1.4, 6.6], t: [.4, 4.2, -9], w: 8, h: 11, fog: .03 }, stair2: { p: [-2.2, 2.2, 5.2], t: [.2, 7.5, -15], w: 8, h: 12, fog: .03 },
+  ...LONG, stair: { p: [-3.4, 1.4, 6.6], t: [.4, 4.2, -9], w: 8, h: 11, fog: .03 }, stair2: { p: [-2.2, 2.2, 5.2], t: [.2, 7.5, -15], w: 8, h: 12, fog: .03 },
   gallery: { p: [GX - .3, 1.7, 9.5], t: [GX, 2.1, -20], w: 7, h: 8, fog: .028 }, gallery2: { p: [GX + .9, 1.75, 4.6], t: [GX - .3, 1.8, -20], w: 7, h: 7, fog: .028 },
   cup: { p: [GX - 1.0, .95, -5.0], t: [GX - 1.98, .6, -5.98], w: .85, h: .9 }, boat: { p: [GX - .6, 1.5, -10.6], t: [GX + 2.5, 1.55, -14.2], w: 2.9, h: 3.0 }, girl: { p: [GX - 1.6, .9, -22.2], t: [GX + .1, 2.6, -26], w: 2.4, h: 3.3 }, girl2: { p: [GX - 1.25, 1.1, -23.5], t: [GX + .12, .62, -25.9], w: 1.7, h: 1.6 },
   hall: { p: [HX - .7, 1.7, 9.4], t: [HX, 2.2, -8], w: 7, h: 8, fog: .026 }, hall2: { p: [HX - 1.1, 1.65, 5.4], t: [HX + .1, 1.7, -5], w: 4.6, h: 5.0, fog: .026 }, her: { p: [HX - .85, 1.6, -.35], t: [HX + .08, 1.5, -3.6], w: 1.5, h: 1.75 }, ghost: { p: [HX + 1.15, 1.25, .5], t: [HX + 3.5, .85, -2.7], w: 2.3, h: 2.4 },
@@ -53,5 +54,6 @@ export async function court(stage, G) {
     warm() { U.uStill.value = .4; W.L[2].c.set(1, .66, .36); W.dim(2, 4, 1.5); die.visible = false; }, hole() { U.uStill.value = 0; W.move(ch2, { x: HX + 1.9, z: -4.9, r: 1.2 }, .8); hole.visible = true; hole.scale.setScalar(.05); W.holeK = .05; W.L[3].p.set(HX, .6, -5.2); W.L[3].c.set(1, .55, .22); W.dim(3, 3, 1); W.turn('ev', [HX, -7], .9); W.pose('ev', 'stern', 5); },
   };
   W.ticks.push((dt, t) => { if (hole.visible) { W.holeK += (1 - W.holeK) * Math.min(1, dt * 2.4); hole.scale.setScalar(W.holeK); } const s = W.spin; if (s) { s.t += dt; const u = Math.min(1, s.t / s.dur), o = gl.o; o.position.y = 3.55 + ((s.ok ? .55 : -.36) - 3.55) * u * u; o.rotation.set(2.75 * (1 - u), -.5 * (1 - u) - .3 * u, .3 * (1 - u), 'YXZ'); if (u >= 1) { W.spin = null; stage.shake = s.ok ? .5 : 1; if (s.ok) W.after(.8, () => { W.move(o, { x: GX + .15, y: 0, z: -25.6 }, .5); W.pose('girl', { armR: [-120, 0, -10], foreR: [-20, 0, 0], armL: [-6, 0, 8], head: [-10, 0, 0] }, 6); W.pose('hero', 'reachlow', 4); }); } } die.rotation.y = t * .7; });
+  await gallery(W, { white, inst, col, cap, base, bet, sk });
   return W;
 }

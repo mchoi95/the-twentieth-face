@@ -29,3 +29,5 @@ export const ANY = [
 export const ODDS = { good: ODDGOOD, bad: ODDBAD };
 export const H = (g, l) => (g.S.lost || g.S.hdead ? null : l); // Herelies's lines, only when he is with you
 export const B = (g, l) => (g.S.bet ? null : l); // Bet's lines, only while she is with you
+// What a player wrote under a name: a clause runs on from it, and anything else is set below it, in quotes.
+export const stone = (w) => { const t = String(w || 'who came back').replace(/[.!]$/, ''); return /^(who|that|a|an|the|my|our|he|friend|finder|\w+er)\b/i.test(t) ? ', ' + t + '.' : '. “' + t[0].toUpperCase() + t.slice(1) + '.”'; };
