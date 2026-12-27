@@ -1,0 +1,20 @@
+// A whole game, small enough to put in a link. Nothing is uploaded: browsers do not send the part after the # to anybody.
+import { deflateSync, inflateSync, strToU8, strFromU8 } from 'three/examples/jsm/libs/fflate.module.js'; import qr from 'qrcode-generator';
+const b64 = (u) => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), un = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+const slim = (q) => q && { ...q, S: { ...q.S, did: (q.S.did || []).filter((d) => d[0] === 'boot').slice(0, 1) } }; // of all the things you did, only the first is ever read back
+export const pack = ({ s, c, e }) => '1' + b64(deflateSync(strToU8(JSON.stringify({ s: slim(s), c: c && Object.fromEntries(Object.entries(c).map(([k, v]) => [k, slim(v)])), e })), { level: 9 }));
+// For the picture: only your place, and written in digits, which these square codes hold most tightly. Fewer, bigger squares are easier for a camera.
+const digits = (u) => BigInt('0x01' + [...u].map((b) => b.toString(16).padStart(2, '0')).join('')).toString(), undigits = (t) => { const h = BigInt(t).toString(16), v = h.length % 2 ? '0' + h : h; return Uint8Array.from(v.slice(2).match(/../g).map((x) => parseInt(x, 16))); };
+export function packSmall({ s, e }) { const q = slim(s); if (q) { q.asked = {}; q.S.own = [...new Set(q.S.own || [])].filter((o) => o.length > 5).sort((a, b) => b.length - a.length).slice(0, 3); } return digits(deflateSync(strToU8(JSON.stringify({ s: q, e })), { level: 9 })); }
+// A link can come from anybody, so nothing in it is trusted: odd names, markup and very long things are dropped.
+const tidy = (x, d = 0) => typeof x === 'string' ? x.slice(0, 240).replace(/[<>]/g, '') : typeof x === 'number' ? (Number.isFinite(x) ? x : 0) : typeof x === 'boolean' || x == null || d > 6 ? (typeof x === 'object' ? null : x) : Array.isArray(x) ? x.slice(0, 300).map((v) => tidy(v, d + 1)) : Object.fromEntries(Object.entries(x).filter(([k]) => /^[\w.-]{1,30}$/.test(k) && !/^(__proto__|constructor|prototype)$/.test(k)).slice(0, 200).map(([k, v]) => [k, tidy(v, d + 1)]));
+const obj = (x) => !!x && typeof x === 'object' && !Array.isArray(x), list = (x) => (Array.isArray(x) ? x : []);
+const place = (q, S0) => { const S = { ...S0(), ...q.S }; S.did = list(S.did).filter((d) => Array.isArray(d) && typeof d[1] === 'string'); S.rolls = list(S.rolls).filter((r) => Number.isInteger(r) && r > 0 && r < 21); S.own = list(S.own).filter((o) => typeof o === 'string'); return { S, asked: obj(q.asked) ? q.asked : {} }; };
+export function unpack(text, { beats, ends, S0 }) {
+  try {
+    const k = /[#&?]n=(\d{20,6000})(?!\d)/.exec(text), m = k || /[#&?]g=([\w-]{20,12000})/.exec(text) || /^\s*(1[\w-]{20,12000})\s*$/.exec(text); if (!m || !k && m[1][0] !== '1') return null; const o = tidy(JSON.parse(strFromU8(inflateSync(k ? undigits(k[1]) : un(m[1].slice(1)))))); if (!obj(o)) return null;
+    const s = obj(o.s) && obj(o.s.S) && Object.hasOwn(beats, o.s.b) ? { b: o.s.b, ...place(o.s, S0) } : null, c = {}; if (obj(o.c)) for (const k in o.c) if (/^[0-5]$/.test(k) && obj(o.c[k]) && obj(o.c[k].S)) c[k] = place(o.c[k], S0);
+    const e = list(o.e).filter((k) => Object.hasOwn(ends, k)); return s || e.length || Object.keys(c).length ? { s, c, e } : null;
+  } catch { return null; }
+}
+export function picture(url, num) { try { const q = qr(0, 'L'); q.addData(url, 'Byte'); q.addData(num, 'Numeric'); q.make(); const n = q.getModuleCount(), w = n + 8, px = w * Math.max(2, Math.floor(Math.min(innerWidth - 56, innerWidth > 800 ? 420 : 340) / w)); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) { let l = 1; while (x + l < n && q.isDark(y, x + l)) l++; d += `M${x} ${y}h${l}v1h-${l}z`; x += l; } return `<svg class="qr" width="${px}" height="${px}" viewBox="-4 -4 ${w} ${w}" shape-rendering="crispEdges" role="img" aria-label="A square code to scan with another device’s camera"><path fill="#fff" d="M-4-4h${w}v${w}h-${w}z"/><path d="${d}"/></svg>`; } catch { return ''; } }

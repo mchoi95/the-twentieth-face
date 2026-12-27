@@ -11,7 +11,8 @@ One complete adventure in six chapters, with seven endings. About an hour and a 
 - Works in an up-to-date Safari or Chrome, on a phone held upright or on a laptop.
 - Turn the sound on. Every line is spoken, and every line is also written down.
 - Your place is saved in the browser you play in. You can go back to the start of any chapter you've reached.
-- There is a small eye in the top corner. It opens the settings: text size, sound, and a switch for no shaking or flashes.
+- Two small bars in the top corner pause everything: the story, the voices, the music, even a die in the air. The game also pauses by itself when you leave it. Sound, text size and a switch for no shaking or flashes are in there too.
+- To carry on somewhere else, pause and choose **Play on another device**. Your game becomes a link, or a square for a camera to scan. There is no account, and nothing is uploaded.
 
 ## Please don't read the code before you play
 

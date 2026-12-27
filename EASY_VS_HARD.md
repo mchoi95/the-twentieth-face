@@ -19,6 +19,7 @@ Kept as the work went. No spoilers. Last updated for the whole adventure.
 
 - **A fair die.** The number comes from the browser's secure random source. 200,000 test rolls came out even.
 - **Saving.** One small note in the browser after each scene. A robot quit and came back 14 times in one game, and still reached the end.
+- **Moving a game without a server.** A whole game squeezes into a link of about 900 characters halfway through.
 - **Publishing.** It is a folder of files. There is no server, no account and nothing to pay for.
 - **Remembering what you did.** The game keeps a short list of facts, and later scenes look at it. The hard part is writing something worth remembering.
 
@@ -32,6 +33,7 @@ Kept as the work went. No spoilers. Last updated for the whole adventure.
 - **Light, as a drawing style.** Lines have to stay the same thickness on screen at any distance, or they shimmer.
 - **Seeing one broken pixel.** One bad sum in the lighting code spread into a black smudge.
 - **Sound after you leave and come back.** The first real player found this one: switch to another app, return, and the game was silent. My robots never left the game, so they never noticed. Phones can refuse to resume sound, or claim that it is playing when it is not. The game now rebuilds its sound at your first tap after you return. I tested that by imitating those failures, **not on a real iPhone**.
+- **A pause that really pauses.** Opening the settings used to leave the story talking behind them. Now every timer, voice, animation and die stops on the spot, and starts again from there.
 - **Taps going missing.** After you drag to throw the die, a test phone browser swallowed the next tap. The game now acts when your finger lifts.
 - **Continuity.** Reading whole games from end to end found things no test would: a number of years that didn't add up, a wedding cake nobody could see, an enemy who left without saying so.
 
@@ -47,7 +49,8 @@ Kept as the work went. No spoilers. Last updated for the whole adventure.
 
 ## What I would not trust in a real product
 
-- **Saves live in one browser.** Clear its data, change phone, or use a private window, and they are gone.
+- **Saves live in one browser.** Clear its data or use a private window, and they are gone. Safari can also delete them by itself if you don't open the game for about a week. You can carry a game to another device, or keep a copy, with a link. That is a **copy, not a sync**: two devices do not keep up with each other. Real syncing would need accounts and a server.
+- **The save link is not secret or sealed.** Anybody who has it can open your game, and somebody clever could edit it to cheat. The game throws away anything in a link that looks odd. The camera square was read back by a program, **not by a real phone's camera**.
 - **Testing by robot.** It finds crashes and dead ends. It does not find boredom or confusion. I read the robots' games as a beginner would, but I wrote them, so I am not one. Watch one person play before you trust it.
 - **Browsers.** Tested only in Chromium. Safari on an iPhone is the one that matters most, and I have not run it.
 - **Computer-made voices.** Clear, but they are not actors.

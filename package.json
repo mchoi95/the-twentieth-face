@@ -12,6 +12,7 @@
     "@fontsource-variable/alegreya": "^6.0.0",
     "@fontsource-variable/grenze-gotisch": "^6.0.0",
     "esbuild": "^0.28.2",
+    "qrcode-generator": "^2.0.4",
     "three": "^0.180.0"
   },
   "private": true,

@@ -14,5 +14,7 @@ What was changed: the rules are simplified. The main differences are listed in [
 | Spoken voices | made with Kokoro, an open computer voice, through kokoro-onnx | Apache 2.0 / MIT |
 | Lettering | Grenze Gotisch (Omnibus-Type), Alegreya (Huerta Tipográfica) | SIL Open Font License |
 | 3D drawing library | three.js | MIT |
+| Squeezing a save into a link | fflate, Arjun Barrett | MIT |
+| Camera square | qrcode-generator, Kazuhiko Arase | MIT |
 
 The pictures, figures, music, sound effects and story were made for this game, by code.
