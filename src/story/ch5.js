@@ -61,6 +61,8 @@ export const beats = {
         else if (bet(S)) { W.act('help', 'bet'); hit('rock', .6); await g.say(n`Bet’s turn. She doesn’t touch anything. She just leans on a pillar, until it’s somebody else’s problem.`, b`Mind your backs.`); }
         else { W.act('help', 'maud'); hit('snap', .6); await g.say(n`Maud’s turn. She pokes at something small, down by the wall, with the end of her stick. There’s a snap. One of the white ones looks down at its own foot.`, m`Only a mousetrap. It’s always the little ones, dear.`); } }
     }
+    // out of tries with some still standing: the room has caught the habit, and one goes by itself
+    if (k > 1) { g.shot('long3', 1); await g.say(n`Nobody touches the next one. It’s only a plate. It’s seen everybody else have a go, and it rolls off its stand all by itself.`); hit('glass', .1); W.act('down1'); await g.wait(.6); await g.say(k > 2 ? n`Two of the white ones put a hand out to stop it, both at once. They bang their heads together. It’s very even.` : n`One of the white ones treads on it. You wouldn’t think a thing like that could fall over. It does it very neatly.`); }
     g.music('stand1', .8); W.act('down1'); g.shot('doors', 2); await g.wait(.8); await g.say(n`There’s one left. It’s standing right in front of the doors. It’s got its string out, and the string isn’t swinging at all.`, n`You’ve used up most of the big ones. But there are all the little ones. They’re down both sides, all the way along. There must be a hundred of them, just hanging there.`, n`What do you do?`);
     const FALL = [n`You put out both hands to save yourself. One of them lands on a jug. The jug lands on a fiddle.`];
     const z = await attempt(g, [

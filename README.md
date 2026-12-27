@@ -4,9 +4,14 @@ A story for one player and one die. Talk, trick, sneak or fight your way through
 
 **Play it:** https://mchoi95.github.io/the-twentieth-face/
 
-Works in an up-to-date Safari or Chrome, on a phone held upright or on a laptop. Turn the sound on. Your place is saved in the browser you play in.
+**Trailer (no spoilers):** https://mchoi95.github.io/the-twentieth-face/trailer.mp4
 
-*Where it is now: the opening scene (about eight minutes). It is a test of the look, the sound and the dice, not the finished adventure.*
+One complete adventure in six chapters, with seven endings. About an hour and a half, by estimate. You don't need to know any rules.
+
+- Works in an up-to-date Safari or Chrome, on a phone held upright or on a laptop.
+- Turn the sound on. Every line is spoken, and every line is also written down.
+- Your place is saved in the browser you play in. You can go back to the start of any chapter you've reached.
+- There is a small eye in the top corner. It opens the settings: text size, sound, and a switch for no shaking or flashes.
 
 ## Please don't read the code before you play
 
@@ -33,6 +38,8 @@ and open http://localhost:8130. `npm run publish-game` puts the current version 
 | `src/engine` | light, dice, sound, typed ideas |
 | `assets-src` | the programs that sculpt the figures, play the orchestra and speak the lines |
 | `public/assets` | what those programs made |
-| `tools` | building, publishing, and the robot that plays the game to test it |
+| `tools` | building, publishing, filming, and the robot that plays the game to test it |
 
-Nothing paid and no AI service runs while you play. See [CREDITS.md](CREDITS.md) and the honest log, [EASY_VS_HARD.md](EASY_VS_HARD.md).
+If you change a spoken line, its voice has to be made again: see the note at the top of `assets-src/voice/build_voice.py`.
+
+Nothing paid and no AI service runs while you play. This is a fan-made story, not an official Dungeons & Dragons product. See [CREDITS.md](CREDITS.md) and the honest log, [EASY_VS_HARD.md](EASY_VS_HARD.md).
