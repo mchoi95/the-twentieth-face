@@ -68,6 +68,7 @@ def lathe(c,prof,folds=0,famp=0,sq=(1,1),lean=(0,0),hollow=0,fseed=0,hem=0,**kw)
         if hollow: d=np.maximum(d,-((r-R*(1-hollow))*.72*min(sq)))
         return d
     lo=c+V(-m*sq[0],ys[0]-hem*2,-m*sq[1]); hi=c+V(m*sq[0],ys[-1],m*sq[1]); return Part(f,np.minimum(lo,lo+V(lean[0],0,lean[1])),np.maximum(hi,hi+V(lean[0],0,lean[1])),**kw)
+GHOST=None  # a bone that gives cloth its colour but never moves it
 def build(name,parts,bones,vox=.02,tris=12000,disp=None,ao=.35,wsoft=.05,pad=.08,mirror=False,extra=None):
     """bones: {name:(parent,(x,y,z))}"""
     lo=np.min([p.lo for p in parts if p.op=='add'],0)-pad; hi=np.max([p.hi for p in parts if p.op=='add'],0)+pad
@@ -95,7 +96,8 @@ def build(name,parts,bones,vox=.02,tris=12000,disp=None,ao=.35,wsoft=.05,pad=.08
     names=list(bones); bi={b:i for i,b in enumerate(names)}; D=np.full((len(v),len(names)),9.); best=np.full(len(v),9.); alb=np.full(len(v),.7); ht=np.zeros(len(v)); gl=np.zeros(len(v))
     for p in parts:
         if p.op=='sub': continue
-        d=p.f(v); D[:,bi[p.bone]]=np.minimum(D[:,bi[p.bone]],d)
+        d=p.f(v)
+        if p.bone!=GHOST: D[:,bi[p.bone]]=np.minimum(D[:,bi[p.bone]],d)
         if p.op=='w' or p.bone=='_': continue
         d=np.abs(d); q=d<best; best[q]=d[q]; alb[q]=p.alb; ht[q]=p.hatch; gl[q]=p.glow
     W=np.exp(-(D-D.min(1,keepdims=True))/wsoft); o=np.argsort(-W,1)[:,:4]; w=np.take_along_axis(W,o,1); 

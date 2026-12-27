@@ -1,6 +1,6 @@
 // Chapter one: the bottom of the bridge. Spoken lines are tagged n (the teller) or h (the skerrick) so the voice builder can find them.
-const n = (s) => ({ who: 'n', text: s[0] }), h = (s) => ({ who: 'h', text: s[0] });
-export const cast = { h: 'Herelies' };
+import { n, h, TYPES } from './kit.js';
+export const world = 'ravine';
 export const beats = {
   // ------------------------------------------------------------------ dying
   async dying(g) {
@@ -137,9 +137,8 @@ export const beats = {
   // ------------------------------------------------------------------ the one in white
   async white(g) {
     const { S, W } = g; g.barsOff(); g.set('after'); g.music('white', 3); g.shot('quiet', 3); await g.say(n`It’s quiet. The snow comes down.`); W.act('hush'); g.still(1); g.sfx('still'); await g.wait(1.4);
-    await g.say(n`And then it doesn’t.`); g.shot('white', 3.4); await g.wait(1.6); await g.say(n`Somebody is standing up on the broken stone, very straight, in white. Around them the snow has stopped. It hasn’t stopped falling. It has stopped.`, n`They hold out a weight on a string. It doesn’t swing at all. It points at you.`, n`They write something down.`); if (!S.lost) await g.say(h`Who’s that?`); g.shot('whiteClose', 5); await g.say(n`Ah.`); await g.wait(.8); await g.say(n`I was hoping we’d have longer.`); g.sfx('cut'); g.black(1, 0); g.still(0); g.music(null, .1); await g.wait(1.6); return 'end';
+    await g.say(n`And then it doesn’t.`); g.shot('white', 3.4); await g.wait(1.6); await g.say(n`Somebody is standing up on the broken stone, very straight, in white. Around them the snow has stopped. It hasn’t stopped falling. It has stopped.`, n`They hold out a weight on a string. It doesn’t swing at all. It points at you.`, n`They write something down.`); if (!S.lost) await g.say(h`Who’s that?`); g.shot('whiteClose', 5); await g.say(n`Ah.`); await g.wait(.8); await g.say(n`I was hoping we’d have longer.`); g.sfx('cut'); g.black(1, 0); g.still(0); g.music(null, .1); await g.wait(1.6); return 'c2.climb';
   },
-  async end(g) { await g.endCard(); return null; },
 };
 async function foe(g, F) {
   const { S, W } = g; g.shot('its', 1); W.act('wind'); await g.say(g.pick('wind', [n`Its turn. An arm like a gatepost comes round.`, n`It reaches for you, quite slowly, with all of its fingers.`, n`The foot goes up. You’re underneath it.`, n`It swings low, to sweep your legs away.`]));
@@ -149,7 +148,6 @@ async function foe(g, F) {
   const d = r.grade === 'awful' ? g.dmg(2, 6, 1) : g.dmg(1, 8, 2); W.act('hurt'); g.lose(F, d); await g.wait(.5); if (F.me <= 0 && !F.hung) return 'hung'; if (F.me <= 0) { F.me = 1; await g.say(n`That should have finished you. You’re standing up anyway. I’m not going to argue.`); return; }
   if (r.grade === 'awful' && !S.spark) await g.spark(n`A one. That hurt to watch. Have a spark.`); else await g.say(g.pick('hurt', [n`It catches you full in the chest. You learn what the cart is made of.`, n`You go one way. Your breath goes another.`, n`It bats you aside like a curtain.`]));
 }
-export const TYPES = { bold: { name: 'Bold', why: 'you’re bold' }, quiet: { name: 'Quiet', why: 'you’re quiet' }, strange: { name: 'Strange', why: 'you’re strange' }, warm: { name: 'Warm', why: 'you’re warm' } };
 const BOOT = {
   bold: { great: [n`You come up like something on a spring. Before he can blink you’ve got his scarf in one hand, and both of your boots in the other.`, h`I give up! I give up! Have everything!`], good: [n`You sit up, and your hand closes round his ankle.`, n`He looks at the hand. He looks at you. He makes a noise like a kettle.`, h`It’s alive! It’s very alive!`], bad: [n`You lunge. Your body would like to remind you about the bridge. You land on your face.`, n`He pats you on the head, quite kindly, and takes the other boot.`, h`Shh. Lie down. You’re dead.`], awful: [n`You lunge, miss him completely, and put your sleeve in the fire.`, n`He puts you out. With soup.`, h`You’re a very lively one.`] },
   quiet: { great: [n`He looks away to sniff his fingers. When he looks back, he isn’t wearing any boots. You are.`, n`You also have his spoon. You didn’t even want his spoon.`, h`Where’s my foot gone?`], good: [n`You wait. You don’t breathe. You’ve had practice.`, n`He looks away to sniff his fingers, and when he looks back he’s holding nothing at all.`, h`Where’s it gone?`], bad: [n`You slide one hand along the ground, silent as a cat. The hand finds a nail.`, n`You say a word I won’t repeat.`, h`Dead ones don’t say that!`], awful: [n`You lie so still, for so long, by such a nice warm fire, that you fall asleep.`, n`When you wake up you have no boots, no belt, and somebody has put a blanket over you.`, h`You were snoring. Dead ones don’t snore. I looked it up.`] },

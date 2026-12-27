@@ -3,10 +3,9 @@ import { T, U, inkMat, skyMesh } from '../engine/ink.js';
 import { prop, many, figure } from '../engine/load.js';
 import { fire, motes, eyes } from '../engine/fx.js';
 import { Puppet } from '../engine/pose.js';
-const V = (x, y, z) => new T.Vector3(x, y, z);
 const rnd = (s) => { let r = s; return () => (r = (r * 16807) % 2147483647) / 2147483647; };
 export async function ravine(stage) {
-  const S = stage.scene, W = { t: 0, tick: [] }; const R = rnd(77);
+  const S = new T.Scene(), W = { t: 0, tick: [], scene: S }; const R = rnd(77);
   const stone = inkMat({ masonry: 1, alb: .95 }), rock = inkMat({ alb: .8 }), earth = inkMat({ alb: .62 }), wood = inkMat({ alb: .95, sway: 0 }), cloth = inkMat({ alb: .9, side: T.DoubleSide, sway: 1 });
   const add = (o, x = 0, y = 0, z = 0, ry = 0, s = 1, rx = 0, rz = 0) => { o.position.set(x, y, z); o.rotation.set(rx, ry, rz, 'YXZ'); o.scale.setScalar(s); S.add(o); return o; };
   const boulders = [0, 1, 2, 3, 4].map(() => []); for (let i = 0; i < 74; i++) { const a = R() * 6.28, r = 4.2 + R() * R() * 26, x = Math.cos(a) * r, z = Math.sin(a) * r - 3; if (Math.hypot(x - 1.5, z - 5) < 4.5 || (Math.abs(x) < 3 && z > 0)) continue; const s = .25 + R() * R() * 1.7; boulders[i % 5].push([x, -.12 * s, z, R() * 6, R() * .6, R() * .6, s]); }
@@ -35,6 +34,7 @@ export async function ravine(stage) {
   // light
   const L = stage.lights; L[0].p.set(0, .85, 0); L[0].c.set(1, .47, .16); L[0].i = 9; L[0].flick = .34; stage.shAt.set(0, .8, -6);
   W.reset = () => { hero.position.set(-.2, 0, 2.6); hero.rotation.y = Math.PI; hero.visible = false; sk.position.set(.05, .0, 1.5); sk.rotation.y = 0; gg.position.set(2.9, 0, -11.5); gg.rotation.y = -.2; gg.visible = true; };
+  W.free = () => S.traverse((o) => { if (o.isMesh || o.isPoints) { o.geometry.dispose(); o.material.dispose?.(); } });
   W.reset(); W.update = (dt, t) => { W.t = t; for (const p of [ph, ps, pg]) p.tick(dt, t); se.tick(dt, t); ge.tick(dt, t); for (const f of W.tick) f(dt, t); L[0].p.set(Math.sin(t * 9) * .03, .85 + Math.sin(t * 13) * .03, Math.cos(t * 11) * .03); const px = stage.main.height / (2 * Math.tan(stage.cam.fov / 114.6)); sparks.material.uniforms.px.value = ash.material.uniforms.px.value = px; };
   return W;
 }

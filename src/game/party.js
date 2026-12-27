@@ -1,0 +1,8 @@
+// Bet, Maud, and what they carry. Any place can call them in.
+import { T, inkMat, prop } from './world.js';
+// two small hands in blue paint, low down, on the inside
+export function hands(door) { const m = new T.MeshBasicMaterial({ color: new T.Color(.05, .17, .42), side: T.DoubleSide }); for (const [x, y, s, r] of [[-.12, .62, .07, .1], [.13, .44, .052, -.15]]) { const g = new T.Group(), e = (px, py, a, b, z = 0) => { const q = new T.Mesh(new T.CircleGeometry(1, 14), m); q.scale.set(a * s, b * s, 1); q.position.set(px * s, py * s, 0); q.rotation.z = z; q.userData.noShadow = true; g.add(q); }; e(0, 0, .78, .82); [[-.62, 1.15, .3], [-.22, 1.42, .1], [.2, 1.44, -.08], [.6, 1.18, -.28]].forEach(([a, b, z]) => e(a, b, .17, .52, z)); e(1.0, .1, .19, .5, -.95); g.position.set(x, y, -.075); g.rotation.set(0, Math.PI, r); door.add(g); } }
+export async function friends(W, o = {}) {
+  if (o.bet !== 0) { await W.actor('bet', 'bet', { s: 1.16, eyes: { e: [.07, .011, [1.9, 1.25, .6]], at: [0, .11, .115] } }); const d = W.betDoor = await prop('door', inkMat({ alb: 1.05 })); W.doorOn = (m) => { d.removeFromParent(); d.visible = true; if (m === 'back') { W.A.bet.B.chest.add(d); d.position.set(0, -.92, -.24); d.rotation.set(0, Math.PI, 0); d.scale.setScalar(.8); } else { W.A.bet.B.foreL.add(d); d.position.set(.03, -1.02, .16); d.rotation.set(0, .5, 0); d.scale.setScalar(.9); } }; W.doorOn('back'); hands(d); }
+  if (o.maud !== 0) { await W.actor('maud', 'maud', { s: .86, eyes: { e: [.084, .03, [2.6, 2.4, 1.6]], at: [0, .11, .13] } }); const st = W.stick = await prop('stick', inkMat({ alb: 1 })); W.A.maud.B.handR.add(st); st.position.set(.02, -1.05, .05); }
+}
