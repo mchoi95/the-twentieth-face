@@ -1,31 +1,38 @@
 # Easy vs hard: an honest log
 
-Kept as the work goes. No spoilers. Last updated for the opening scene.
+Kept as the work went. No spoilers. Last updated for the whole adventure.
 
 ## Numbers I have not verified
 
 | Claim | What I actually know |
 | --- | --- |
-| It runs smoothly on your phone | **Not tested on any phone.** I only have a slow software renderer. The game lowers its own picture quality if it runs slowly, but I have not seen that happen on real hardware. |
-| The scene takes about 8 minutes | A robot listened to every line to the end and took 3 seconds per choice: 51 games, 5.5 to 11.3 minutes, usually 8 to 8.5. **No person has been timed.** |
-| The fight is fair | In the same robot games the player was knocked out in 12 of 46 fights, and fights lasted 1 to 8 rounds. The robot chooses at random. That says nothing about how it *feels*. |
-| The full adventure will be about 2 hours | A plan, not a measurement. |
-| The names are original | One web search for the monster's name and the title found nothing. That is not a trademark search. |
+| It takes about an hour and a half | **Nobody has been timed.** It is an estimate from robot games: the real length of every spoken line, plus 6 seconds a choice and 9 seconds a roll. A robot that looked into everything took 85 to 88 minutes. One that wandered at random took 65 to 76. If you read faster than the voices speak, it is shorter. |
+| It is a two-hour adventure | **It is not, by that estimate.** Two hours was the brief. I stopped at about an hour and a half because the next thing to add would have been padding. |
+| It runs smoothly on your phone | **Not tested on any phone.** I only have a slow software renderer. The game lowers its own picture quality if it runs slowly, but I have not seen that happen on real hardware. The heaviest places draw about two million triangles, which I believe a recent phone can manage. |
+| The fights are fair | Robots choosing at random: in the first fight the player was knocked out in 14 of 32 games, and in the big night fight in 4 of 24. A knock-out leads to a different scene, never to a game over. That says nothing about how it *feels*. |
+| Bad luck never spoils it | Two robot games were rigged so that almost every roll failed. Both reached a proper ending. That proves it cannot get stuck, not that it is fun. |
+| Every voice line is clear | A speech recogniser listened to every line. About three in four came back word for word, and most of the rest were very short or differed only in spelling. One deep voice was hard to follow, so I remixed it, and its unclear lines fell from 24 to 4 out of 82. This cannot tell me whether a voice is *good*. |
+| How much it downloads | The whole thing is about 85 MB, mostly voices. It arrives in pieces as you play, so one game uses less, but I have not measured how much less on a phone connection. |
+| The names are original | A few web searches found nothing that clashed. That is not a trademark search. |
 
 ## Easy
 
 - **A fair die.** The number comes from the browser's secure random source. 200,000 test rolls came out even.
-- **Saving.** One small note in the browser after each scene.
-- **Making failure interesting.** This was writing, not code. Every bad roll has its own outcome.
+- **Saving.** One small note in the browser after each scene. A robot quit and came back 14 times in one game, and still reached the end.
+- **Publishing.** It is a folder of files. There is no server, no account and nothing to pay for.
+- **Remembering what you did.** The game keeps a short list of facts, and later scenes look at it. The hard part is writing something worth remembering.
 
 ## Hard
 
 - **A die that feels physical *and* is fair.** I work out the whole tumble first, then label the faces so that the already chosen number lands on top. Because the ending is known, time can slow at the last tip.
 - **"Try anything", without AI.** The box looks for words it knows. It handles many ideas and gives a decent answer to the rest, but it does not understand you. "Don't hit him" reads as "hit him".
+- **Making failure as good as success.** Every failed roll needed its own outcome, and every outcome had to make sense three chapters later. That was most of the writing.
+- **Cold streaks.** Failing once is a story. Failing nine times running is a chore. In the big night fight, two misses now earn you a second die, and after a third a friend steps in.
+- **Judging things I can't sense.** I cannot hear, so I cannot tell you whether a voice is *good*, or whether the music moves you. I checked loudness, timing and clear speech with tools. You were the only real ear on this project.
 - **Light, as a drawing style.** Lines have to stay the same thickness on screen at any distance, or they shimmer.
-- **Judging things I can't sense.** I cannot hear. A speech recogniser transcribed every spoken line: 236 of 299 came back word for word, most of the rest differed in spelling or invented names, and it caught "Shh" being read out as letters. It cannot tell me whether a voice is *good*.
-- **Seeing one broken pixel.** One bad sum in the lighting code spread into a black smudge. After the fix, 160 test frames had none.
+- **Seeing one broken pixel.** One bad sum in the lighting code spread into a black smudge.
 - **Taps going missing.** After you drag to throw the die, a test phone browser swallowed the next tap. The game now acts when your finger lifts.
+- **Continuity.** Reading whole games from end to end found things no test would: a number of years that didn't add up, a wedding cake nobody could see, an enemy who left without saying so.
 
 ## Where the rules are simpler than real D&D
 
@@ -33,14 +40,16 @@ Kept as the work goes. No spoilers. Last updated for the opening scene.
 - You roll to dodge. At a real table, the monster rolls to hit you.
 - The "spark" is a simplified Heroic Inspiration. Here you see whether you failed before you spend it.
 - Typing your own idea always gives you two dice (advantage). A real Dungeon Master would decide.
-- Damage is rolled for you.
-- Running out of life never ends the story. In real D&D, characters can die.
+- Some enemies do a fixed amount of damage and never roll. That is part of the story, not a D&D rule.
+- Damage is rolled for you, and there is no list of spells, classes or equipment.
+- A bad roll never just ends the story. In real D&D, characters can die for good. Here, friends can.
 
 ## What I would not trust in a real product
 
 - **Saves live in one browser.** Clear its data, change phone, or use a private window, and they are gone.
-- **Testing by robot.** It finds crashes and dead ends. It does not find boredom or confusion.
+- **Testing by robot.** It finds crashes and dead ends. It does not find boredom or confusion. I read the robots' games as a beginner would, but I wrote them, so I am not one. Watch one person play before you trust it.
+- **Browsers.** Tested only in Chromium. Safari on an iPhone is the one that matters most, and I have not run it.
 - **Computer-made voices.** Clear, but they are not actors.
 - **Accessibility.** There is a text size control, captions for every line, keyboard play and a "no shaking or flashes" switch. Nobody who relies on those things has tried them.
 - **The legal side.** The required credit is included word for word, as copied from other published works because the official page was blocked from here. Nobody qualified has reviewed it.
-- **Browsers.** Tested only in Chromium. Safari on an iPhone is the one that matters most, and I have not run it.
+- **The code.** It was written fast, by one author, for one story. It has robot players but no proper unit tests, and a second story would need parts of it rebuilt.

@@ -20,7 +20,7 @@ CAST={'n':dict(mix={'bm_lewis':.45,'bm_george':.55},speed=.9,pitch=-1.2,room=.10
  'a':dict(mix={'bm_george':.5,'bf_emma':.5},speed=.84,pitch=0,room=.05,flat=1),              # the ones in white: every word weighed, none of them meant
  'e':dict(mix={'bf_emma':1.0},speed=.82,pitch=-.4,room=.16,flat=.55),                        # the Evenhand
  'w':dict(mix={'bf_emma':1.0},speed=.93,pitch=.8,room=.12),
- 'd':dict(mix={'bm_lewis':.45,'bm_george':.55},speed=.8,pitch=-4.6,room=.5,huge=1),
+ 'd':dict(mix={'bm_lewis':.45,'bm_george':.55},speed=.82,pitch=-4.0,room=.5,huge=1),
  'k':dict(mix={'bf_lily':.7,'bf_alice':.3},speed=.98,pitch=4.0,room=.07),
  'j':dict(mix={'bm_fable':.8,'bm_daniel':.2},speed=.95,pitch=.8,room=.08),
  'f':dict(mix={'bm_daniel':.5,'bm_lewis':.5},speed=.95,pitch=.3,room=.08,crowd=1)}
@@ -59,8 +59,8 @@ def flat(y,k):  # take the tune out of a voice, and leave the words
     call(pt,'Formula',f'{med}*(self/{med})^{1-k:.2f}'); call([m,pt],'Replace pitch tier'); return call(m,'Get resynthesis (overlap-add)').values[0]
 def aged(y):  # a little shake, and a little air
     t=np.arange(len(y))/SR; d=.00042*np.sin(2*np.pi*5.1*t+1.3*np.sin(2*np.pi*.7*t)); y=np.interp(t+d,t,y); return y*(1+.07*np.sin(2*np.pi*5.1*t+.6))
-def huge(y):  # as big as a mountain: an octave underneath it, and a long way for it to come back from
-    r=np.random.default_rng(4); lo=S.resample_poly(y,2,1); n=len(y); t=np.arange(n)/SR; e=np.sqrt(S.lfilter(*S.butter(1,16/(SR/2)),y**2).clip(0)); f0=np.sign(np.sin(2*np.pi*41*t+.6*np.sin(2*np.pi*3*t))); sub=S.lfilter(*S.butter(2,170/(SR/2)),f0*e)*1.5; am=y*(1+.55*np.sin(2*np.pi*41*t)); y=am+sub; m=int(SR*2.4); tt=np.arange(m)/SR; ir=r.normal(size=m)*np.exp(-tt*2.6)*(1-np.exp(-tt*40)); b,a=S.butter(2,[90/(SR/2),1900/(SR/2)],'band'); ir=S.lfilter(b,a,ir); ir/=np.sqrt((ir**2).sum()); return np.pad(y,(0,int(SR*1.6)))+S.fftconvolve(np.pad(y,(0,int(SR*1.6))),ir)[:n+int(SR*1.6)]*.55
+def huge(y):  # as big as a mountain: an octave underneath, a long way for it to come back from, and the consonants lifted so that you can still follow it
+    r=np.random.default_rng(4); n=len(y); t=np.arange(n)/SR; e=np.sqrt(S.lfilter(*S.butter(1,16/(SR/2)),y**2).clip(0)); f0=np.sign(np.sin(2*np.pi*41*t+.6*np.sin(2*np.pi*3*t))); sub=S.lfilter(*S.butter(2,170/(SR/2)),f0*e)*1.1; hi=S.lfilter(*S.butter(2,[1500/(SR/2),4800/(SR/2)],'band'),y)*.8; low=S.lfilter(*S.butter(1,700/(SR/2)),y); y=y+low*.3*np.sin(2*np.pi*41*t)+hi+sub; m=int(SR*2.4); tt=np.arange(m)/SR; ir=r.normal(size=m)*np.exp(-tt*2.6)*(1-np.exp(-tt*40)); b,a=S.butter(2,[90/(SR/2),1900/(SR/2)],'band'); ir=S.lfilter(b,a,ir); ir/=np.sqrt((ir**2).sum()); p=np.pad(y,(0,int(SR*1.6))); d=int(.07*SR); w=S.fftconvolve(p,ir)[:len(p)]; return p+np.concatenate([np.zeros(d),w[:-d]])*.33
 def make(who,text):
     m=re.match(r'Shh[.,]?\s*',text)
     if m:
