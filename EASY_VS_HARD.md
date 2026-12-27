@@ -31,6 +31,7 @@ Kept as the work went. No spoilers. Last updated for the whole adventure.
 - **Judging things I can't sense.** I cannot hear, so I cannot tell you whether a voice is *good*, or whether the music moves you. I checked loudness, timing and clear speech with tools. You were the only real ear on this project.
 - **Light, as a drawing style.** Lines have to stay the same thickness on screen at any distance, or they shimmer.
 - **Seeing one broken pixel.** One bad sum in the lighting code spread into a black smudge.
+- **Sound after you leave and come back.** The first real player found this one: switch to another app, return, and the game was silent. My robots never left the game, so they never noticed. Phones can refuse to resume sound, or claim that it is playing when it is not. The game now rebuilds its sound at your first tap after you return. I tested that by imitating those failures, **not on a real iPhone**.
 - **Taps going missing.** After you drag to throw the die, a test phone browser swallowed the next tap. The game now acts when your finger lifts.
 - **Continuity.** Reading whole games from end to end found things no test would: a number of years that didn't add up, a wedding cake nobody could see, an enemy who left without saying so.
 
